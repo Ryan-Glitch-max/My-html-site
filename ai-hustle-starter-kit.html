@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Hustle Starter Kit</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .page:not(.cover)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 0 0 50% 50%;
+            z-index: -1;
+        }
+        
+        .cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: drift 20s linear infinite;
+        }
+        
+        @keyframes drift {
+            from { transform: rotate(0deg) translateY(0); }
+            to { transform: rotate(360deg) translateY(50px); }
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+        
+        h1 {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            font-style: italic;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #667eea;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: #d0d0d0;
+            font-size: 16px;
+        }
+        
+        .intro-text {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .prompt-card, .tool-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #151515 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .prompt-card::before, .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .prompt-card:hover, .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .prompt-card:hover::before, .tool-card:hover::before {
+            opacity: 1;
+        }
+        
+        .prompt-title, .tool-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .prompt-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 14px;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+        }
+        
+        .prompt-number::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(8px);
+        }
+        
+        .prompt-text {
+            background: #0f0f0f;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #a0a0a0;
+            border-radius: 4px;
+            line-height: 1.6;
+        }
+        
+        .tip {
+            background: #2a2a2a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #b0b0b0;
+            border-left: 3px solid #764ba2;
+        }
+        
+        .tip strong {
+            color: #667eea;
+        }
+        
+        .website {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .example {
+            background: #0f0f0f;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        
+        .script-section {
+            background: #1a1a1a;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 32px;
+            line-height: 2;
+        }
+        
+        .script-section p {
+            color: #e0e0e0;
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .cta-box h3 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+        
+        .cta-box p {
+            color: #fff;
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        
+        .final-line {
+            font-size: 24px;
+            font-weight: 700;
+            font-style: italic;
+            text-align: center;
+            margin-top: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-intro {
+            font-size: 17px;
+            color: #c0c0c0;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        
+        ul {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            color: #d0d0d0;
+        }
+        
+        @media print {
+            .page {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- COVER PAGE -->
+    <div class="page cover">
+        <div class="cover-content">
+            <div class="logo">HustleBot Academy</div>
+            <h1>The AI Hustle<br>Starter Kit</h1>
+            <div class="subtitle">10 Copy-Paste Prompts + 5 Time-Saving Tools That Actually Work</div>
+            <div class="tagline">"Learn to use AI like the top 1% creators."</div>
+        </div>
+    </div>
+
+    <!-- INTRO PAGE -->
+    <div class="page">
+        <h2>Welcome to HustleBot Academy</h2>
+        <p class="intro-text">You just downloaded the one guide that's going to change how you work, create, and scale your business.</p>
+        
+        <p class="intro-text">This isn't theory. This isn't hype. This is the real toolkit that creators, entrepreneurs, and hustlers are using right now to 10x their output and automate the boring stuff so they can focus on what actually makes money.</p>
+        
+        <p class="intro-text"><strong>Inside this Starter Kit, you'll get:</strong></p>
+        <ul>
+            <li><strong>10 copy-paste ChatGPT prompts</strong> that handle content, marketing, and productivity like a pro</li>
+            <li><strong>5 AI tools</strong> that save you hours every single week</li>
+            <li><strong>A quick-start walkthrough</strong> so you can start using this stuff today</li>
+        </ul>
+        
+        <h3 style="margin-top: 40px;">Why AI Matters Right Now</h3>
+        <p class="intro-text">Look, AI isn't the future anymore — it's happening right now. While most people are still figuring out what ChatGPT even does, the top creators and entrepreneurs are already using it to write faster, launch products quicker, and scale their income without burning out. The gap between those who use AI and those who don't is growing every single day. This guide puts you on the right side of that gap. Let's get to work.</p>
+    </div>
+
+    <!-- PROMPTS SECTION PAGE 1 -->
+    <div class="page">
+        <h2>10 Copy-Paste Prompts</h2>
+        <p class="section-intro">These prompts are built to get you results fast. Copy, paste, and watch AI do the heavy lifting.</p>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">1</span>
+                Content Planner Prompt
+            </div>
+            <div class="prompt-text">
+"I need a 30-day content calendar for [your niche/platform]. Give me 30 post ideas with hooks, key points to cover, and the best format (carousel, reel, thread, etc.). Make it engaging and optimized for growth."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Replace [your niche/platform] with specifics like "fitness coaching on Instagram" or "SaaS marketing on LinkedIn" for tailored results.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">2</span>
+                Email Sequence Builder
+            </div>
+            <div class="prompt-text">
+"Write a 5-email welcome sequence for my [product/service]. Email 1 should introduce me and build trust. Emails 2-4 should provide value and handle objections. Email 5 should pitch my offer with urgency. Keep it conversational and persuasive."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Use this to automate your lead nurturing. Plug it straight into your email platform and watch conversions rise.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">3</span>
+                Hook Generator
+            </div>
+            <div class="prompt-text">
+"Give me 20 scroll-stopping hooks for [topic]. Make them short, punchy, and designed to grab attention in the first 3 seconds. Use curiosity, controversy, and bold claims where appropriate."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Test different hooks on the same piece of content to see what performs best with your audience.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">4</span>
+                Sales Page Writer
+            </div>
+            <div class="prompt-text">
+"Write a high-converting sales page for [your product/service]. Include: an attention-grabbing headline, the problem it solves, 5 key benefits, social proof section, objection handling, and a strong CTA. Use persuasive, direct language."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Run this through ChatGPT, then polish the tone to match your brand voice. Instant sales copy.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">5</span>
+                Video Script Template
+            </div>
+            <div class="prompt-text">
+"Write a 60-second video script about [topic]. Start with a bold hook in the first 3 seconds, deliver 3 key points quickly, and end with a clear CTA. Make it conversational and easy to film."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Perfect for TikTok, Reels, or YouTube Shorts. Record it raw and authentic — no fancy editing needed.</div>
+        </div>
+    </div>
+
+    <!-- PROMPTS SECTION PAGE 2 -->
+    <div class="page">
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">6</span>
+                Product Idea Validator
+            </div>
+            <div class="prompt-text">
+"I want to create a [type of product] for [target audience]. Analyze this idea: list 5 reasons it could succeed, 5 potential challenges, and 3 ways to differentiate it from competitors. Be brutally honest."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Use this before you build anything. It'll save you months of wasted effort on bad ideas.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">7</span>
+                Objection Crusher
+            </div>
+            <div class="prompt-text">
+"List the top 10 objections someone might have about buying [your product/service]. For each objection, write a short, persuasive response that handles it confidently and flips it into a reason to buy."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Use these in your sales calls, DMs, and landing pages. Objections = opportunities when handled right.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">8</span>
+                Audience Research Agent
+            </div>
+            <div class="prompt-text">
+"Analyze [your target audience]. Tell me: their biggest pain points, what keeps them up at night, what they're aspiring to achieve, the language they use, and where they hang out online. Be specific."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> The better you know your audience, the easier it is to sell. Use this intel everywhere — content, ads, emails.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">9</span>
+                Repurposing Machine
+            </div>
+            <div class="prompt-text">
+"Take this [long-form content] and repurpose it into: 5 tweets, 3 LinkedIn posts, 1 Instagram carousel outline, and 1 email. Keep the core message but adapt the tone and format for each platform."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Create once, distribute everywhere. This prompt turns one piece of content into a week's worth of posts.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-title">
+                <span class="prompt-number">10</span>
+                Daily Task Optimizer
+            </div>
+            <div class="prompt-text">
+"Here's my to-do list: [paste your tasks]. Prioritize these tasks using the Eisenhower Matrix (urgent/important). Tell me what to do first, what to delegate or automate, and what to eliminate completely."
+            </div>
+            <div class="tip"><strong>Pro Tip:</strong> Run this every morning. Stop wasting time on low-value tasks and focus on what moves the needle.</div>
+        </div>
+    </div>
+
+    <!-- TOOLS SECTION PAGE 1 -->
+    <div class="page">
+        <h2>5 AI Tools That Actually Save Time</h2>
+        <p class="section-intro">These aren't just cool — they're practical, proven, and will give you hours back every week.</p>
+
+        <div class="tool-card">
+            <div class="tool-name">1. ChatGPT (OpenAI)</div>
+            <div class="website">chatgpt.com</div>
+            <p><strong>What it does:</strong> Your AI assistant for writing, brainstorming, research, coding, and pretty much anything involving text.</p>
+            <p><strong>Why it's worth using:</strong> It's like having a genius copywriter, strategist, and researcher available 24/7. The paid version (ChatGPT Plus) is faster and smarter, but the free version still crushes it.</p>
+            <div class="example"><strong>Money Example:</strong> Use it to write a 5-page lead magnet in 20 minutes instead of 5 hours. Sell that lead magnet or use it to grow your email list and monetize later. Time saved = money earned.</div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-name">2. Canva Magic Design</div>
+            <div class="website">canva.com</div>
+            <p><strong>What it does:</strong> AI-powered design tool that creates graphics, presentations, social posts, and even videos in seconds.</p>
+            <p><strong>Why it's worth using:</strong> You don't need to be a designer anymore. Canva's AI suggests layouts, matches colors, and does the heavy lifting while you focus on the message.</p>
+            <div class="example"><strong>Money Example:</strong> Create a full brand kit (logo, colors, templates) in under an hour. Offer "done-for-you" branding packages for $300-$500 each. That's instant service income with AI doing 80% of the work.</div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-name">3. Descript</div>
+            <div class="website">descript.com</div>
+            <p><strong>What it does:</strong> Edit videos and podcasts by editing the transcript. AI removes filler words, background noise, and even clones your voice.</p>
+            <p><strong>Why it's worth using:</strong> Video editing used to take hours. With Descript, you edit like a Google Doc. It's a game-changer for content creators who want to move fast.</p>
+            <div class="example"><strong>Money Example:</strong> Record a 20-minute talking-head video, let Descript clean it up, and turn it into 10 short clips for social. More content = more eyeballs = more clients or sales.</div>
+        </div>
+    </div>
+
+    <!-- TOOLS SECTION PAGE 2 -->
+    <div class="page">
+        <div class="tool-card">
+            <div class="tool-name">4. Notion AI</div>
+            <div class="website">notion.so</div>
+            <p><strong>What it does:</strong> AI built into Notion that helps you write, summarize, brainstorm, and organize information inside your workspace.</p>
+            <p><strong>Why it's worth using:</strong> If you already use Notion (and you should), this makes it 10x more powerful. It's like having an assistant inside your second brain.</p>
+            <div class="example"><strong>Money Example:</strong> Build a content database in Notion. Use Notion AI to generate outlines, captions, and ideas for every post. Batch create a month of content in one sitting and stay consistent without burning out.</div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-name">5. Make (formerly Integromat)</div>
+            <div class="website">make.com</div>
+            <p><strong>What it does:</strong> Automation platform that connects apps and automates workflows without code. Think Zapier but more powerful and visual.</p>
+            <p><strong>Why it's worth using:</strong> Automate repetitive tasks — lead capture, email follow-ups, data entry, content posting — and free up hours every week to focus on revenue-generating activities.</p>
+            <div class="example"><strong>Money Example:</strong> Set up an automation that captures leads from Instagram DMs, adds them to your email list, and sends a welcome sequence automatically. You're making sales in your sleep while AI handles the grunt work.</div>
+        </div>
+    </div>
+
+    <!-- OUTRO PAGE -->
+    <div class="page">
+        <h2>What's Next?</h2>
+        <p class="intro-text">You've got the tools. You've got the prompts. Now it's time to plug into a community that's moving fast and winning with AI every single day.</p>
+
+        <div class="cta-box">
+            <h3>Join the HustleHub Community (Free)</h3>
+            <p>Connect with creators, entrepreneurs, and AI hustlers who are using these exact strategies to scale. Get support, share wins, and level up together.</p>
+            <p style="margin-top: 20px; font-size: 16px; opacity: 0.9;">🔗 Find us on Whop — search "HustleBot Academy"</p>
+        </div>
+
+        <div class="final-line">This is where your AI hustle begins.</div>
+    </div>
+
+</body>
+</html>
